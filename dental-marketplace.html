@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DentaStore Maroc — Consommables Dentaires</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0a3d62;
+    --accent: #00b4d8;
+    --accent2: #48cae4;
+    --light: #f0f7ff;
+    --white: #ffffff;
+    --gray: #6b7f99;
+    --border: #ddeeff;
+    --success: #2ecc71;
+    --danger: #e74c3c;
+    --card-shadow: 0 4px 24px rgba(10,61,98,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f5faff;
+    color: var(--primary);
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(10,61,98,0.06);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .logo span {
+    color: var(--accent);
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.1rem;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .nav-role {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.3rem;
+    display: flex;
+    gap: 0.2rem;
+  }
+
+  .role-btn {
+    padding: 0.35rem 0.9rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--gray);
+    background: transparent;
+    transition: all 0.2s;
+  }
+
+  .role-btn.active {
+    background: var(--primary);
+    color: white;
+  }
+
+  .cart-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .cart-btn:hover { background: var(--primary); }
+
+  .cart-badge {
+    background: #e74c3c;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+
+  /* VIEWS */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--primary) 0%, #1a5276 60%, #0e6688 100%);
+    padding: 3rem 2rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(0,180,216,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-content { max-width: 600px; position: relative; }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+  }
+
+  .hero h1 span { color: var(--accent2); }
+
+  .hero p {
+    font-size: 1rem;
+    opacity: 0.85;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .search-bar {
+    display: flex;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    max-width: 480px;
+  }
+
+  .search-bar input {
+    flex: 1;
+    border: none;
+    padding: 0.8rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--primary);
+    outline: none;
+  }
+
+  .search-bar button {
+    background: var(--accent);
+    border: none;
+    padding: 0.8rem 1.2rem;
+    color: white;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.2s;
+  }
+
+  .search-bar button:hover { background: var(--primary); }
+
+  /* STATS */
+  .stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .stat { }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--accent2);
+  }
+  .stat-label { font-size: 0.78rem; opacity: 0.7; }
+
+  /* CATEGORIES */
+  .section { padding: 2rem; }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .categories {
+    display: flex;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .cat-btn {
+    padding: 0.45rem 1rem;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: white;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    color: var(--gray);
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+
+  .cat-btn.active, .cat-btn:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+
+  /* PRODUCTS GRID */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .product-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+
+  .product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(10,61,98,0.14);
+  }
+
+  .product-img {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--success);
+    color: white;
+    font-size: 0.68rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+
+  .product-info { padding: 1rem; }
+
+  .product-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    color: var(--primary);
+  }
+
+  .product-supplier {
+    font-size: 0.75rem;
+    color: var(--gray);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.8rem;
+  }
+
+  .product-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .product-price span {
+    font-size: 0.72rem;
+    color: var(--gray);
+    font-weight: 400;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .add-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.45rem 0.9rem;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+  }
+
+  .add-btn:hover { background: var(--primary); }
+
+  /* CART */
+  .cart-view { padding: 2rem; }
+  .cart-items { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
+
+  .cart-item {
+    background: white;
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border);
+  }
+
+  .cart-item-icon { font-size: 2rem; }
+
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 600; font-size: 0.9rem; }
+  .cart-item-price { color: var(--gray); font-size: 0.82rem; }
+
+  .qty-control {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .qty-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: white;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--primary);
+    transition: all 0.2s;
+  }
+
+  .qty-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+  .qty-num { font-weight: 600; min-width: 24px; text-align: center; }
+
+  .cart-total {
+    background: var(--primary);
+    color: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+  }
+
+  .cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    opacity: 0.85;
+  }
+
+  .cart-total-final {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .order-btn {
+    width: 100%;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 1rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .order-btn:hover { background: #0096b7; }
+
+  /* SUPPLIER DASHBOARD */
+  .supplier-view { padding: 2rem; }
+
+  .supplier-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .stat-card {
+    background: white;
+    border-radius: 14px;
+    padding: 1.2rem;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border);
+  }
+
+  .stat-card-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .stat-card-label {
+    font-size: 0.78rem;
+    color: var(--gray);
+    margin-top: 0.2rem;
+  }
+
+  .stat-card-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+
+  .orders-list { display: flex; flex-direction: column; gap: 0.8rem; }
+
+  .order-item {
+    background: white;
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+
+  .order-info { }
+  .order-id { font-weight: 700; font-size: 0.88rem; color: var(--primary); }
+  .order-details { font-size: 0.78rem; color: var(--gray); margin-top: 0.2rem; }
+
+  .order-status {
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .status-pending { background: #fff3cd; color: #856404; }
+  .status-confirmed { background: #d1f2eb; color: #145a32; }
+  .status-delivered { background: #d6eaf8; color: #1a5276; }
+
+  .confirm-btn {
+    background: var(--success);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.4rem 0.9rem;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    transition: opacity 0.2s;
+  }
+
+  .confirm-btn:hover { opacity: 0.85; }
+
+  /* SUCCESS */
+  .success-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,61,98,0.5);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .success-modal.show { display: flex; }
+
+  .success-box {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    text-align: center;
+    max-width: 360px;
+    width: 90%;
+    animation: popIn 0.3s ease;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .success-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+  .success-title { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--primary); margin-bottom: 0.5rem; }
+  .success-text { color: var(--gray); font-size: 0.88rem; margin-bottom: 1.5rem; }
+
+  .close-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 0.8rem 2rem;
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  /* EMPTY */
+  .empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--gray);
+  }
+  .empty-state .empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .empty-state p { font-size: 0.9rem; }
+
+  /* MOBILE */
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.5rem; }
+    .stats { gap: 1rem; }
+    .section { padding: 1.2rem; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+    nav { padding: 0 1rem; }
+    .logo-text { display: none; }
+    .supplier-stats { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .back-btn {
+    background: none;
+    border: none;
+    color: var(--primary);
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+    font-family: 'DM Sans', sans-serif;
+    padding: 0;
+  }
+
+  .back-btn:hover { color: var(--accent); }
+
+  .add-product-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: background 0.2s;
+  }
+  .add-product-btn:hover { background: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">🦷</div>
+    <span class="logo-text">Denta<span>Store</span></span>
+  </div>
+  <div class="nav-actions">
+    <div class="nav-role">
+      <button class="role-btn active" onclick="setRole('dentist')">Dentiste</button>
+      <button class="role-btn" onclick="setRole('supplier')">Fournisseur</button>
+      <button class="role-btn" onclick="setRole('admin')">⚙️ Admin</button>
+    </div>
+    <button class="cart-btn" onclick="showView('cart')" id="cartBtn">
+      🛒 Panier
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- DENTIST VIEW -->
+<div class="view active" id="dentistView">
+  <div class="hero">
+    <div class="hero-content">
+      <h1>Consommables dentaires<br><span>livrés à votre cabinet</span></h1>
+      <p>Commandez sans appeler, sans attendre. Vos matériaux en quelques clics.</p>
+      <div class="search-bar">
+        <input type="text" placeholder="Rechercher un produit..." id="searchInput" oninput="filterProducts()">
+        <button>🔍</button>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num">200+</div>
+          <div class="stat-label">Produits disponibles</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">48h</div>
+          <div class="stat-label">Livraison Maroc</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">MAD</div>
+          <div class="stat-label">Paiement local</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="categories" id="categories">
+      <button class="cat-btn active" onclick="filterCat('all', this)">Tout</button>
+      <button class="cat-btn" onclick="filterCat('gants', this)">🧤 Gants</button>
+      <button class="cat-btn" onclick="filterCat('composite', this)">💎 Composite</button>
+      <button class="cat-btn" onclick="filterCat('anesthesie', this)">💉 Anesthésie</button>
+      <button class="cat-btn" onclick="filterCat('hygiene', this)">🧴 Hygiène</button>
+      <button class="cat-btn" onclick="filterCat('instruments', this)">🔧 Instruments</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</div>
+
+<!-- CART VIEW -->
+<div class="view" id="cartView">
+  <div class="cart-view">
+    <button class="back-btn" onclick="showView('dentist')">← Continuer les achats</button>
+    <div class="section-title">🛒 Mon Panier</div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-total" id="cartTotal"></div>
+  </div>
+</div>
+
+<!-- SUPPLIER VIEW -->
+<div class="view" id="supplierView">
+  <div class="supplier-view">
+    <div class="section-title" style="justify-content:space-between; flex-wrap:wrap; gap:0.8rem;">
+      <span>📦 Tableau de bord Fournisseur</span>
+      <button class="add-product-btn">+ Ajouter un produit</button>
+    </div>
+
+    <div class="supplier-stats">
+      <div class="stat-card">
+        <div class="stat-card-icon">📋</div>
+        <div class="stat-card-num">12</div>
+        <div class="stat-card-label">Commandes ce mois</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon">⏳</div>
+        <div class="stat-card-num" id="pendingCount">3</div>
+        <div class="stat-card-label">En attente</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon">💰</div>
+        <div class="stat-card-num">4,820</div>
+        <div class="stat-card-label">MAD ce mois</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon">🦷</div>
+        <div class="stat-card-num">8</div>
+        <div class="stat-card-label">Dentistes actifs</div>
+      </div>
+    </div>
+
+    <div class="section-title">Commandes récentes</div>
+    <div class="orders-list" id="ordersList"></div>
+  </div>
+</div>
+
+<!-- ADMIN VIEW -->
+<div class="view" id="adminView">
+  <div class="supplier-view">
+    <div class="section-title">⚙️ Panel d'Administration</div>
+
+    <!-- ADD PRODUCT FORM -->
+    <div style="background:white;border-radius:16px;padding:1.5rem;box-shadow:var(--card-shadow);border:1px solid var(--border);margin-bottom:2rem;">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:1.2rem;color:var(--primary);">➕ Ajouter un produit</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;">
+        <div>
+          <label style="font-size:0.78rem;color:var(--gray);font-weight:600;display:block;margin-bottom:0.3rem;">Nom du produit *</label>
+          <input id="newName" type="text" placeholder="Ex: Gants Latex S" style="width:100%;padding:0.6rem 0.8rem;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.88rem;outline:none;color:var(--primary);">
+        </div>
+        <div>
+          <label style="font-size:0.78rem;color:var(--gray);font-weight:600;display:block;margin-bottom:0.3rem;">Catégorie *</label>
+          <select id="newCat" style="width:100%;padding:0.6rem 0.8rem;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.88rem;outline:none;color:var(--primary);background:white;">
+            <option value="gants">🧤 Gants</option>
+            <option value="composite">💎 Composite</option>
+            <option value="anesthesie">💉 Anesthésie</option>
+            <option value="hygiene">🧴 Hygiène</option>
+            <option value="instruments">🔧 Instruments</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:0.78rem;color:var(--gray);font-weight:600;display:block;margin-bottom:0.3rem;">Prix (MAD) *</label>
+          <input id="newPrice" type="number" placeholder="Ex: 120" style="width:100%;padding:0.6rem 0.8rem;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.88rem;outline:none;color:var(--primary);">
+        </div>
+        <div>
+          <label style="font-size:0.78rem;color:var(--gray);font-weight:600;display:block;margin-bottom:0.3rem;">Fournisseur *</label>
+          <input id="newSupplier" type="text" placeholder="Ex: MedSupply BM" style="width:100%;padding:0.6rem 0.8rem;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.88rem;outline:none;color:var(--primary);">
+        </div>
+        <div>
+          <label style="font-size:0.78rem;color:var(--gray);font-weight:600;display:block;margin-bottom:0.3rem;">Badge (optionnel)</label>
+          <input id="newBadge" type="text" placeholder="Ex: Nouveau, Populaire" style="width:100%;padding:0.6rem 0.8rem;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.88rem;outline:none;color:var(--primary);">
+        </div>
+        <div>
+          <label style="font-size:0.78rem;color:var(--gray);font-weight:600;display:block;margin-bottom:0.3rem;">Image (optionnel)</label>
+          <input id="newImage" type="file" accept="image/*" style="width:100%;padding:0.5rem 0.6rem;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.82rem;outline:none;color:var(--primary);background:white;">
+        </div>
+        <div style="display:flex;align-items:flex-end;">
+          <button onclick="addProduct()" style="width:100%;background:var(--primary);color:white;border:none;border-radius:8px;padding:0.65rem;font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='var(--accent)'" onmouseout="this.style.background='var(--primary)'">+ Ajouter</button>
+        </div>
+      </div>
+      <div id="addError" style="color:var(--danger);font-size:0.8rem;margin-top:0.8rem;display:none;">⚠️ Veuillez remplir tous les champs obligatoires.</div>
+    </div>
+
+    <!-- PRODUCTS TABLE -->
+    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:1rem;color:var(--primary);">📋 Liste des produits (<span id="productCount">0</span>)</div>
+    <div style="background:white;border-radius:16px;box-shadow:var(--card-shadow);border:1px solid var(--border);overflow:hidden;">
+      <div id="adminProductList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="success-modal" id="successModal">
+  <div class="success-box">
+    <div class="success-icon">✅</div>
+    <div class="success-title">Commande confirmée!</div>
+    <div class="success-text">Votre commande a été envoyée au fournisseur. Vous serez contacté pour la livraison sous 48h.</div>
+    <button class="close-btn" onclick="closeSuccess()">Parfait, merci!</button>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCywIPM9xe044QkSc3p7anrqMoUwY28cLg",
+  authDomain: "dentastore-maroc.firebaseapp.com",
+  projectId: "dentastore-maroc",
+  storageBucket: "dentastore-maroc.firebasestorage.app",
+  messagingSenderId: "1096688753551",
+  appId: "1:1096688753551:web:ae45996cf7e18d405549fa"
+};
+
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+
+let products = [];
+let orders   = [];
+let cart     = {};
+let currentRole = 'dentist';
+let currentCat  = 'all';
+
+const catIcons = { gants:'🧤', composite:'💎', anesthesie:'💉', hygiene:'🧴', instruments:'🔧' };
+const catBgs   = { gants:'#e8f4fd', composite:'#f0e8fd', anesthesie:'#fde8e8', hygiene:'#e8fdf0', instruments:'#fdf5e8' };
+
+// ── LOADING OVERLAY ──────────────────────────────────────────
+function showLoading(msg='Chargement...') {
+  let el = document.getElementById('loadingOverlay');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'loadingOverlay';
+    el.style.cssText = 'position:fixed;inset:0;background:rgba(10,61,98,0.45);z-index:999;display:flex;align-items:center;justify-content:center;';
+    el.innerHTML = `<div style="background:white;border-radius:16px;padding:2rem 2.5rem;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,0.2);">
+      <div style="font-size:2rem;margin-bottom:0.8rem;">⏳</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:700;color:#0a3d62;" id="loadingMsg">${msg}</div>
+    </div>`;
+    document.body.appendChild(el);
+  } else {
+    document.getElementById('loadingMsg').textContent = msg;
+    el.style.display = 'flex';
+  }
+}
+function hideLoading() {
+  const el = document.getElementById('loadingOverlay');
+  if (el) el.style.display = 'none';
+}
+
+// ── REAL-TIME LISTENERS ───────────────────────────────────────
+function listenProducts() {
+  onSnapshot(collection(db, 'products'), snap => {
+    products = snap.docs.map(d => ({ firestoreId: d.id, ...d.data() }));
+    renderProducts();
+    renderAdminProducts();
+    hideLoading();
+  });
+}
+
+function listenOrders() {
+  onSnapshot(collection(db, 'orders'), snap => {
+    orders = snap.docs.map(d => ({ firestoreId: d.id, ...d.data() }));
+    orders.sort((a,b) => (b.createdAt?.seconds||0) - (a.createdAt?.seconds||0));
+    renderOrders();
+    const pending = orders.filter(o => o.status === 'pending').length;
+    document.getElementById('pendingCount').textContent = pending;
+  });
+}
+
+// ── ROLE / VIEW ───────────────────────────────────────────────
+window.setRole = function(role) {
+  currentRole = role;
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('cartBtn').style.display = role === 'dentist' ? 'flex' : 'none';
+  if (role === 'dentist') showView('dentist');
+  else if (role === 'supplier') showView('supplier');
+  else showView('admin');
+}
+
+window.showView = function(view) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(view + 'View').classList.add('active');
+  if (view === 'cart') renderCart();
+  if (view === 'supplier') renderOrders();
+  if (view === 'admin') renderAdminProducts();
+}
+
+// ── PRODUCTS ─────────────────────────────────────────────────
+window.filterCat = function(cat, btn) {
+  currentCat = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts();
+}
+
+window.filterProducts = function() { renderProducts(); }
+
+function renderProducts() {
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const filtered = products.filter(p => {
+    const matchCat = currentCat === 'all' || p.cat === currentCat;
+    const matchSearch = p.name.toLowerCase().includes(search);
+    return matchCat && matchSearch;
+  });
+
+  const grid = document.getElementById('productsGrid');
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🔍</div><p>Aucun produit trouvé</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card">
+      <div class="product-img" style="background:${p.bg||'#f0f7ff'}">
+        ${p.img ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0;">` : (p.icon||'📦')}
+        ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-supplier">🏪 ${p.supplier}</div>
+        <div class="product-footer">
+          <div class="product-price">${p.price} <span>MAD</span></div>
+          <button class="add-btn" onclick="addToCart('${p.firestoreId}')">+ Ajouter</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── ADMIN ─────────────────────────────────────────────────────
+window.addProduct = async function() {
+  const name     = document.getElementById('newName').value.trim();
+  const cat      = document.getElementById('newCat').value;
+  const price    = parseInt(document.getElementById('newPrice').value);
+  const supplier = document.getElementById('newSupplier').value.trim();
+  const badge    = document.getElementById('newBadge').value.trim() || null;
+  const imgFile  = document.getElementById('newImage').files[0];
+  const errEl    = document.getElementById('addError');
+
+  if (!name || !cat || !price || !supplier) { errEl.style.display='block'; return; }
+  errEl.style.display = 'none';
+
+  showLoading('Sauvegarde...');
+
+  let img = null;
+  if (imgFile) {
+    img = await new Promise(res => {
+      const r = new FileReader();
+      r.onload = e => res(e.target.result);
+      r.readAsDataURL(imgFile);
+    });
+  }
+
+  await addDoc(collection(db, 'products'), {
+    name, cat, price, supplier, badge,
+    icon: catIcons[cat]||'📦',
+    bg: catBgs[cat]||'#f0f7ff',
+    img,
+    createdAt: serverTimestamp()
+  });
+
+  ['newName','newPrice','newSupplier','newBadge'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('newImage').value = '';
+  hideLoading();
+}
+
+window.deleteProduct = async function(firestoreId) {
+  if (!confirm('Supprimer ce produit ?')) return;
+  showLoading('Suppression...');
+  await deleteDoc(doc(db, 'products', firestoreId));
+  delete cart[firestoreId];
+  updateCartBadge();
+  hideLoading();
+}
+
+window.saveEdit = async function(firestoreId) {
+  const name  = document.getElementById('editName_' + firestoreId).value.trim();
+  const price = parseInt(document.getElementById('editPrice_' + firestoreId).value);
+  if (!name || !price) return;
+  showLoading('Sauvegarde...');
+  await updateDoc(doc(db, 'products', firestoreId), { name, price });
+  hideLoading();
+}
+
+window.changeProductImage = function(firestoreId) {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.onchange = async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    showLoading('Upload image...');
+    const img = await new Promise(res => {
+      const r = new FileReader();
+      r.onload = ev => res(ev.target.result);
+      r.readAsDataURL(file);
+    });
+    await updateDoc(doc(db, 'products', firestoreId), { img });
+    hideLoading();
+  };
+  input.click();
+}
+
+function renderAdminProducts() {
+  document.getElementById('productCount').textContent = products.length;
+  const list = document.getElementById('adminProductList');
+  if (!products.length) {
+    list.innerHTML = `<div class="empty-state"><div class="empty-icon">📦</div><p>Aucun produit</p></div>`;
+    return;
+  }
+  list.innerHTML = products.map((p, i) => `
+    <div style="display:flex;align-items:center;padding:0.9rem 1.2rem;border-bottom:${i < products.length-1 ? '1px solid var(--border)' : 'none'};flex-wrap:wrap;gap:0.7rem;">
+      <div style="position:relative;cursor:pointer;" onclick="changeProductImage('${p.firestoreId}')" title="Changer l'image">
+        ${p.img
+          ? `<img src="${p.img}" style="width:52px;height:52px;border-radius:10px;object-fit:cover;border:2px solid var(--border);">`
+          : `<div style="width:52px;height:52px;border-radius:10px;background:${p.bg};display:flex;align-items:center;justify-content:center;font-size:1.6rem;border:2px dashed var(--border);">${p.icon}</div>`
+        }
+        <div style="position:absolute;bottom:-4px;right:-4px;background:var(--accent);color:white;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:0.65rem;">📷</div>
+      </div>
+      <div style="flex:1;min-width:160px;">
+        <input id="editName_${p.firestoreId}" value="${p.name}" style="width:100%;border:1.5px solid var(--border);border-radius:6px;padding:0.4rem 0.6rem;font-family:'DM Sans',sans-serif;font-size:0.85rem;color:var(--primary);outline:none;">
+      </div>
+      <div style="display:flex;align-items:center;gap:0.3rem;">
+        <input id="editPrice_${p.firestoreId}" type="number" value="${p.price}" style="width:90px;border:1.5px solid var(--border);border-radius:6px;padding:0.4rem 0.6rem;font-family:'DM Sans',sans-serif;font-size:0.85rem;color:var(--primary);outline:none;">
+        <span style="font-size:0.78rem;color:var(--gray);">MAD</span>
+      </div>
+      <span style="font-size:0.75rem;background:var(--light);padding:0.25rem 0.6rem;border-radius:6px;color:var(--gray);">${p.supplier}</span>
+      <button onclick="saveEdit('${p.firestoreId}')" style="background:var(--success);color:white;border:none;border-radius:7px;padding:0.4rem 0.8rem;cursor:pointer;font-size:0.78rem;font-weight:600;font-family:'DM Sans',sans-serif;">💾 Sauver</button>
+      <button onclick="deleteProduct('${p.firestoreId}')" style="background:var(--danger);color:white;border:none;border-radius:7px;padding:0.4rem 0.8rem;cursor:pointer;font-size:0.78rem;font-weight:600;font-family:'DM Sans',sans-serif;">🗑 Supprimer</button>
+    </div>
+  `).join('');
+}
+
+// ── CART ─────────────────────────────────────────────────────
+window.addToCart = function(firestoreId) {
+  cart[firestoreId] = (cart[firestoreId] || 0) + 1;
+  updateCartBadge();
+  event.target.textContent = '✓ Ajouté';
+  event.target.style.background = '#2ecc71';
+  setTimeout(() => { event.target.textContent = '+ Ajouter'; event.target.style.background = ''; }, 800);
+}
+
+function updateCartBadge() {
+  const total = Object.values(cart).reduce((a,b) => a+b, 0);
+  document.getElementById('cartBadge').textContent = total;
+}
+
+function renderCart() {
+  const container = document.getElementById('cartItems');
+  const totalEl   = document.getElementById('cartTotal');
+  const ids = Object.keys(cart).filter(id => cart[id] > 0);
+
+  if (!ids.length) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-icon">🛒</div><p>Votre panier est vide</p></div>`;
+    totalEl.innerHTML = '';
+    return;
+  }
+
+  container.innerHTML = ids.map(id => {
+    const p = products.find(x => x.firestoreId === id);
+    if (!p) return '';
+    return `
+      <div class="cart-item">
+        <div class="cart-item-icon">${p.img ? `<img src="${p.img}" style="width:40px;height:40px;border-radius:8px;object-fit:cover;">` : p.icon}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${p.name}</div>
+          <div class="cart-item-price">${p.price} MAD / unité</div>
+        </div>
+        <div class="qty-control">
+          <button class="qty-btn" onclick="changeQty('${id}', -1)">−</button>
+          <span class="qty-num">${cart[id]}</span>
+          <button class="qty-btn" onclick="changeQty('${id}', 1)">+</button>
+        </div>
+        <strong style="min-width:70px;text-align:right;font-family:'Syne',sans-serif">${p.price * cart[id]} MAD</strong>
+      </div>`;
+  }).join('');
+
+  const subtotal = ids.reduce((sum, id) => {
+    const p = products.find(x => x.firestoreId === id);
+    return sum + (p ? p.price * cart[id] : 0);
+  }, 0);
+  const livraison = 30;
+  const total = subtotal + livraison;
+
+  totalEl.innerHTML = `
+    <div class="cart-total-row"><span>Sous-total</span><span>${subtotal} MAD</span></div>
+    <div class="cart-total-row"><span>Livraison</span><span>${livraison} MAD</span></div>
+    <div class="cart-total-final"><span>Total</span><span>${total} MAD</span></div>
+    <button class="order-btn" onclick="placeOrder(${total})">✅ Confirmer la commande</button>
+  `;
+}
+
+window.changeQty = function(id, delta) {
+  cart[id] = (cart[id] || 0) + delta;
+  if (cart[id] <= 0) delete cart[id];
+  updateCartBadge();
+  renderCart();
+}
+
+window.placeOrder = async function(total) {
+  showLoading('Envoi de la commande...');
+  const items = Object.keys(cart).map(id => {
+    const p = products.find(x => x.firestoreId === id);
+    return p ? `${p.name} x${cart[id]}` : '';
+  }).filter(Boolean).join(', ');
+
+  await addDoc(collection(db, 'orders'), {
+    dentist: 'Dr. (Client)',
+    items,
+    total: total + ' MAD',
+    status: 'pending',
+    createdAt: serverTimestamp()
+  });
+
+  cart = {};
+  updateCartBadge();
+  hideLoading();
+  document.getElementById('successModal').classList.add('show');
+}
+
+window.closeSuccess = function() {
+  document.getElementById('successModal').classList.remove('show');
+  showView('dentist');
+}
+
+// ── ORDERS ────────────────────────────────────────────────────
+function renderOrders() {
+  const statusLabel = { pending:'En attente', confirmed:'Confirmé', delivered:'Livré' };
+  const statusClass = { pending:'status-pending', confirmed:'status-confirmed', delivered:'status-delivered' };
+
+  document.getElementById('ordersList').innerHTML = orders.length
+    ? orders.map(o => `
+      <div class="order-item">
+        <div class="order-info">
+          <div class="order-id">${o.firestoreId.slice(0,8).toUpperCase()} — ${o.dentist}</div>
+          <div class="order-details">${o.items} · ${o.total}</div>
+        </div>
+        <span class="order-status ${statusClass[o.status]||'status-pending'}">${statusLabel[o.status]||o.status}</span>
+        ${o.status === 'pending' ? `<button class="confirm-btn" onclick="confirmOrder('${o.firestoreId}')">Confirmer</button>` : ''}
+      </div>`).join('')
+    : `<div class="empty-state"><div class="empty-icon">📋</div><p>Aucune commande</p></div>`;
+}
+
+window.confirmOrder = async function(firestoreId) {
+  await updateDoc(doc(db, 'orders', firestoreId), { status: 'confirmed' });
+}
+
+// ── INIT ──────────────────────────────────────────────────────
+showLoading('Connexion à la base de données...');
+document.getElementById('cartBtn').style.display = 'flex';
+listenProducts();
+listenOrders();
+</script>
+
+</body>
+</html>
